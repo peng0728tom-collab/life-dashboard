@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Life Dashboard | 全方位人生儀表板</title>
+    <meta name="description" content="全方位人生儀表板：您的個人決策輔助工具，協助您規劃財務、時間與健康。">
+    
+    <meta property="og:title" content="Life Dashboard | 全方位人生儀表板">
+    <meta property="og:description" content="您的個人決策輔助工具，協助您規劃財務、時間與健康。">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:url" content="https://lifedashboard-app.com/">
+    <meta property="og:type" content="website">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LWWGEWE9SV"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-LWWGEWE9SV');
+    </script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7518704854813042"
+     crossorigin="anonymous"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* (核心樣式保持不變) */
+        :root { --primary: #007AFF; --glass-bg: rgba(255, 255, 255, 0.9); --glass-border: rgba(255, 255, 255, 0.6); --text-main: #1d1d1f; --text-sub: #86868b; --shadow: 0 20px 40px rgba(0, 0, 0, 0.15); }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Inter', 'Noto Sans TC', sans-serif; margin: 0; padding: 20px 15px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; background-color: #1a1a1a; background-size: cover; background-position: center; background-attachment: fixed; transition: background-image 0.6s ease-in-out; background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80'); }
+        body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.3); z-index: -1; backdrop-filter: blur(8px); transition: background 0.6s; }
+        .container { background: var(--glass-bg); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid var(--glass-border); border-radius: 32px; box-shadow: var(--shadow); width: 100%; max-width: 650px; overflow: hidden; position: relative; z-index: 10; animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1); margin-bottom: auto; }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.95) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .promo-banner { display: flex; align-items: center; justify-content: space-between; margin-top: 25px; padding: 15px 20px; border-radius: 16px; text-decoration: none; color: white; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; position: relative; overflow: hidden; }
+        .promo-banner:active { transform: scale(0.98); }
+        .promo-content { z-index: 2; }
+        .promo-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 4px; }
+        .promo-desc { font-size: 0.85rem; opacity: 0.9; }
+        .promo-icon { font-size: 1.8rem; z-index: 2; }
+        .promo-life { background: linear-gradient(135deg, #6366f1, #8b5cf6); box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3); }
+        .promo-invest { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3); }
+        .promo-loan { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3); }
+        .promo-grade { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3); }
+        .promo-health { background: linear-gradient(135deg, #06b6d4, #0891b2); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3); }
+        .seo-content { padding: 0 30px 30px 30px; color: #424245; font-size: 0.9rem; line-height: 1.7; display: none; border-top: 1px solid rgba(0,0,0,0.05); margin-top: 15px; }
+        .seo-content h3 { font-size: 1.1rem; margin-top: 25px; margin-bottom: 10px; color: #1d1d1f; }
+        .seo-content p { margin-bottom: 15px; }
+        .seo-content.active { display: block; animation: fadeIn 0.5s; }
+        
+        /* Footer 專業化 */
+        .footer { 
+            width: 100%; text-align: center; padding: 30px 20px; 
+            color: rgba(255, 255, 255, 0.6); font-size: 0.8rem; 
+            margin-top: 20px; z-index: 10;
+            font-weight: 400; letter-spacing: 0.02em;
+        }
+        .footer a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.2s;
+        }
+        .footer a:hover { color: #fff; }
+        .footer-links { margin-top: 8px; display: flex; justify-content: center; align-items: center; }
+        .footer-divider { width: 1px; height: 12px; background: rgba(255,255,255,0.3); }
+
+        /* (保留之前的核心 CSS) */
+        #home { padding: 50px 30px; text-align: center; } .home-title { font-size: 2.5rem; font-weight: 800; color: #1d1d1f; margin-bottom: 10px; } .home-subtitle { color: #6e6e73; margin-bottom: 40px; font-size: 1.1rem; } .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .home-card { background: rgba(255,255,255,0.5); padding: 24px 20px; border-radius: 24px; cursor: pointer; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.6); display: flex; flex-direction: column; height: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.02); } .home-card:hover { transform: translateY(-4px); background: #fff; border-color: var(--primary); } .card-icon { font-size: 2.2rem; margin-bottom: 12px; } .card-title-en { font-size: 1.1rem; font-weight: 800; color: #1d1d1f; } .card-title-zh { font-size: 0.95rem; font-weight: 600; color: #6e6e73; margin-bottom: 8px; } .card-desc { font-size: 0.85rem; color: #86868b; line-height: 1.4; } .card-life .card-icon { color: #5856D6; } .card-invest .card-icon { color: #34C759; } .card-loan .card-icon { color: #FF3B30; } .card-grade .card-icon { color: #007AFF; } .card-health .card-icon { color: #30B0C7; } .tabs { display: none; background: rgba(235, 235, 245, 0.6); padding: 5px; margin: 15px 20px 0 20px; border-radius: 14px; overflow-x: auto; } .tabs.visible { display: flex; animation: fadeIn 0.5s ease; } .tab-btn { flex: 1; padding: 10px 16px; border: none; background: transparent; cursor: pointer; font-weight: 600; font-size: 0.9rem; color: #6e6e73; border-radius: 10px; transition: 0.2s; white-space: nowrap; } .tab-btn.active { background: #fff; color: #000; box-shadow: 0 2px 8px rgba(0,0,0,0.12); } .content { padding: 30px 25px; display: none; } .content.active { display: block; animation: fadeInContent 0.4s ease-out; } @keyframes fadeInContent { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } } h2 { margin: 0 0 8px 0; font-size: 1.8rem; font-weight: 800; color: #1d1d1f; } .subtitle { color: #86868b; font-size: 0.95rem; margin-bottom: 28px; font-weight: 500; } .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; } .form-full { grid-column: span 2; } label { display: block; margin-bottom: 8px; font-size: 0.85rem; font-weight: 600; color: #424245; } input, select { width: 100%; padding: 16px; border: 1px solid rgba(0,0,0,0.1); border-radius: 16px; font-size: 1.05rem; background: #fff; color: #1d1d1f; transition: 0.2s; box-shadow: 0 2px 6px rgba(0,0,0,0.02); } input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15); } input:disabled { background: #f5f5f7; color: #aeaeb2; cursor: not-allowed; } .input-with-toggle { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: #fff; border-radius: 16px; padding: 6px 14px 6px 6px; border: 1px solid rgba(0,0,0,0.1); } .input-with-toggle input { border: none; background: transparent; padding: 10px; box-shadow: none; } .toggle-wrapper { display: flex; align-items: center; } .tgl { display: none; } .tgl-btn { display: block; width: 50px; height: 30px; position: relative; cursor: pointer; background: #e9e9ea; border-radius: 30px; transition: 0.3s; } .tgl-btn:after { content: ""; position: absolute; left: 2px; top: 2px; width: 26px; height: 26px; background: #fff; border-radius: 50%; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.2); } .tgl:checked + .tgl-btn { background: #34C759; } .tgl:checked + .tgl-btn:after { left: 22px; } .action-btn { width: 100%; padding: 18px; color: white; border: none; border-radius: 18px; font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); transition: 0.1s; } .action-btn:active { transform: scale(0.98); } .btn-purple { background: linear-gradient(135deg, #5856D6, #7A78E8); } .btn-green { background: linear-gradient(135deg, #34C759, #30D158); } .btn-red { background: linear-gradient(135deg, #FF3B30, #FF453A); } .btn-blue { background: linear-gradient(135deg, #007AFF, #0A84FF); } .btn-teal { background: linear-gradient(135deg, #30B0C7, #3ACCE1); } .result-box { margin-top: 32px; padding: 24px; border-radius: 24px; background: rgba(255,255,255,0.7); display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid rgba(255,255,255,0.8); backdrop-filter: blur(10px); } .big-number { font-size: 3rem; font-weight: 800; line-height: 1.1; margin: 12px 0; } .comment-text { font-size: 1rem; line-height: 1.6; margin-top: 20px; padding: 16px; border-radius: 14px; font-weight: 500; } .toxic-comment { background: #FFF0F0; color: #D70015; border-left: 4px solid #FF3B30; } .wealth-comment { background: #F0FFF4; color: #008229; border-left: 4px solid #34C759; } .rich-comment { background: #F0F8FF; color: #0040DD; border-left: 4px solid #007AFF; } .health-comment { background: #F2FCFE; color: #006D7D; border-left: 4px solid #30B0C7; } .warn-comment { background: #FFFBE6; color: #B78D07; border-left: 4px solid #FF9500; } .dynamic-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; } .list-item { display: grid; grid-template-columns: 25px 1fr auto; gap: 10px; align-items: center; background: #fff; padding: 10px 14px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); } .chart-container { position: relative; height: 300px; width: 100%; margin-top: 25px; display: none; } .warn-border { border-color: #FF3B30 !important; box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.2) !important; } .grade-scenario-box { margin-top: 20px; padding: 15px; border-radius: 14px; background: rgba(0, 122, 255, 0.05); border: 1px solid rgba(0, 122, 255, 0.1); } .scenario-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed rgba(0, 122, 255, 0.2); font-size: 1rem; font-weight: 500; } .scenario-item:last-child { border-bottom: none; padding-bottom: 0; font-weight: 700; color: #1d1d1f; } .scenario-label { color: #6e6e73; font-weight: 600; } .scenario-value { font-weight: 700; color: #007AFF; } .scenario-value-total { font-size: 1.2rem; color: #5856D6; } @media (max-width: 480px) { .home-grid { grid-template-columns: 1fr; } .home-title { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="home" class="content active">
+            <div class="home-title">Life Dashboard</div>
+            <p class="home-subtitle">Global Elite Edition</p>
+            <div class="home-grid">
+                <div class="home-card card-life" onclick="switchTab('life', true)"><div class="card-icon">💀</div><div class="card-title-en">Life</div><div class="card-title-zh">生命值</div><div class="card-desc">計算您的時間成本</div></div>
+                <div class="home-card card-invest" onclick="switchTab('invest', true)"><div class="card-icon">💰</div><div class="card-title-en">Wealth</div><div class="card-title-zh">財富複利</div><div class="card-desc">資產增長與通膨預測</div></div>
+                <div class="home-card card-loan" onclick="switchTab('loan', true)"><div class="card-icon">💸</div><div class="card-title-en">Loan</div><div class="card-title-zh">貸款壓力</div><div class="card-desc">負債比與風險評估</div></div>
+                <div class="home-card card-grade" onclick="switchTab('grade', true)"><div class="card-icon">🎓</div><div class="card-title-en">Grade</div><div class="card-title-zh">成績戰略</div><div class="card-desc">期末考生存機率分析</div></div>
+                <div class="home-card card-health" style="grid-column: span 2;" onclick="switchTab('health', true)"><div class="card-icon">🏥</div><div class="card-title-en">Health</div><div class="card-title-zh">健康</div><div class="card-desc">BMI、熱量與飲水建議</div></div>
+            </div>
+        </div>
+
+        <div class="tabs" id="main_tabs">
+            <button class="tab-btn" onclick="switchTab('life')" data-target="life">💀 Life</button>
+            <button class="tab-btn" onclick="switchTab('invest')" data-target="invest">💰 Wealth</button>
+            <button class="tab-btn" onclick="switchTab('loan')" data-target="loan">💸 Loan</button>
+            <button class="tab-btn" onclick="switchTab('grade')" data-target="grade">🎓 Grade</button>
+            <button class="tab-btn" onclick="switchTab('health')" data-target="health">🏥 Health</button>
+        </div>
+
+        <div id="life" class="content">
+            <h2>生命值計算機</h2>
+            <p class="subtitle">Time is your most valuable currency.</p>
+            <div class="form-grid"><div class="form-full"><label>薪資模式</label><select id="life_mode" onchange="toggleLifeInputs()"><option value="monthly">月薪制</option><option value="hourly">時薪制</option></select></div></div>
+            <div id="monthly_inputs"><div class="form-grid"><div><label>實領月薪</label><input type="number" id="life_salary" placeholder="35000"></div><div><label>每日工時</label><input type="number" id="life_daily_hours" placeholder="8"></div></div></div>
+            <div id="hourly_inputs" style="display:none;"><div class="form-grid"><div class="form-full"><label>時薪</label><input type="number" id="life_hourly_wage" placeholder="183"></div></div></div>
+            <div class="form-grid"><div class="form-full"><label>想買的商品價格</label><input type="number" id="life_price" placeholder="44900"></div></div>
+            <button class="action-btn btn-purple" onclick="calcLife()">🔥 計算燃燒程度</button>
+            <div id="life_result" class="result-box">
+                <div style="font-size:0.9rem; color:#86868b;">代價分析：</div>
+                <div class="big-number" id="life_hours_res" style="color:#5856D6;">0</div>
+                <div id="life_comment" class="comment-text"></div>
+                <a id="link-life" href="#" target="_blank" class="promo-banner promo-life"><div class="promo-content"><div class="promo-title">🎁 覺得太貴？</div><div class="promo-desc">上蝦皮找找平替版商品</div></div><div class="promo-icon">🎁</div></a>
+            </div>
+            <div class="seo-content"><h3>為什麼要計算生命值？</h3><p>在現代消費主義社會，我們習慣用「金錢」來衡量商品的價值。但對於受薪階級來說，金錢其實是我們用「生命時間」換來的。輸入您的月薪與工作時數，系統會自動算出您的「真實時薪」。再輸入商品價格，就能得出您需要為此燃燒多少生命。</p></div>
+        </div>
+
+        <div id="invest" class="content">
+            <h2>財富自由模擬</h2>
+            <p class="subtitle">Compound interest is the eighth wonder of the world.</p>
+            <div class="form-grid"><div class="form-full"><label>每月投入金額</label><input type="number" id="inv_amount" placeholder="5000"></div><div><label>投資標的</label><select id="inv_rate_select" onchange="toggleCustomRate()"><option value="9">0050 (9%)</option><option value="10">VOO (10%)</option><option value="13">QQQ (13%)</option><option value="custom">自訂...</option></select></div><div id="inv_custom_div" style="display:none;"><label>自填報酬 %</label><input type="number" id="inv_custom_rate" placeholder="5"></div><div class="form-full"><label>堅持年數</label><input type="number" id="inv_years" value="10"></div></div>
+            <div style="background: rgba(255,255,255,0.5); padding: 15px; border-radius: 16px; margin-bottom: 20px; border: 1px solid rgba(0,0,0,0.05);"><div class="input-with-toggle" style="background:transparent; padding:0; border:none; box-shadow:none;"><span style="font-weight:600; color:#333;">考慮通貨膨脹 (真實購買力)</span><div class="toggle-wrapper"><input class="tgl" id="inv_inflation_toggle" type="checkbox" onchange="toggleInflationInputs()"><label class="tgl-btn" for="inv_inflation_toggle"></label></div></div><div id="inflation_options" style="display:none; margin-top: 15px;"><div class="form-grid"><div class="form-full"><label>通膨參考率</label><select id="inv_inflation_rate_select" onchange="toggleCustomInflation()"><option value="2">溫和通膨 (2%)</option><option value="3" selected>歷史均值 (3%)</option><option value="5">停滯性通膨 (5%)</option><option value="custom">其他 (自填)</option></select></div></div><div id="inv_custom_inflation_div" style="display:none; margin-top:10px;"><label>自填通膨 %</label><input type="number" id="inv_custom_inflation" placeholder="3"></div><p style="font-size:0.85rem; color:#86868b; margin-top:10px;">* 開啟後，結果將顯示扣除通膨後的價值。</p></div></div>
+            <button class="action-btn btn-green" onclick="calcInvest()">🌱 預測資產</button>
+            <div id="inv_result" class="result-box"><div style="font-size:0.9rem; color:#86868b;" id="inv_result_title">未來價值：</div><div class="big-number" id="inv_total" style="color: #34C759;">0</div><div id="inv_comment" class="comment-text wealth-comment"></div><div class="chart-container" id="chart_wrapper_inv"><canvas id="investChart"></canvas></div>
+                <a id="link-invest" href="#" target="_blank" class="promo-banner promo-invest"><div class="promo-content"><div class="promo-title">📈 不看盤也能穩穩賺？</div><div class="promo-desc">華爾街操盤手教你：阿甘投資法</div></div><div class="promo-icon">💎</div></a>
+            </div>
+            <div class="seo-content"><h3>複利的威力</h3><p>愛因斯坦曾說：「複利是世界第八大奇蹟。」投資不在於你一定要有多少本金，而在於「時間」與「紀律」。</p></div>
+        </div>
+
+        <div id="loan" class="content">
+            <h2>債務壓力測試</h2>
+            <p class="subtitle">Avoid financial black holes.</p>
+            <div class="form-grid"><div class="form-full"><label>月收入</label><input type="number" id="loan_salary" placeholder="50000"></div></div>
+            <label>貸款項目</label><div id="loan_list" class="dynamic-list"></div>
+            <button onclick="addLoanRow()" style="width:100%; padding:15px; border:2px dashed #ccc; background:rgba(255,255,255,0.6); border-radius:12px; color:#6e6e73; cursor:pointer; font-weight:600;">+ 新增一筆債務</button>
+            <button class="action-btn btn-red" onclick="calcLoan()">💸 面對現實</button>
+            <div id="loan_result" class="result-box"><div style="font-size:0.9rem; color:#86868b;">每月需還款：</div><div class="big-number" id="loan_total_payment" style="color: #FF3B30;">0</div><div id="loan_ratio_text" style="font-weight:700; margin-bottom:10px;"></div><div id="loan_comment" class="comment-text toxic-comment"></div>
+                <a id="link-loan" href="#" target="_blank" class="promo-banner promo-loan"><div class="promo-content"><div class="promo-title">🕯️剩餘資產最佳配置 </div><div class="promo-desc">建議全倉買進泡麵，確保生命跡象</div></div><div class="promo-icon">🍜</div></a>
+            </div>
+            <div class="seo-content"><h3>負債比多少才算健康？</h3><p>一般來說，每個月的貸款還款額，不應該超過月收入的 30% ~ 40%。超過 60% 代表您處於高風險狀態。</p></div>
+        </div>
+
+        <div id="grade" class="content">
+            <h2>成績戰略分析</h2>
+            <p class="subtitle">Strategy is better than brute force.</p>
+            <div style="background: #FFF4F4; padding: 12px; border-radius: 12px; font-size: 0.85rem; color: #FF3B30; margin-bottom: 20px; display:none; border:1px solid #FFCECE;" id="grade_warn">⚠️ 警告：請記得填寫各項目的「佔比%」。</div>
+            <div class="form-grid"><div><label>出缺勤佔比 %</label><input type="number" id="g_att_w" placeholder="10" class="percent-input"></div><div style="display:flex; flex-direction:column; justify-content:flex-end;"><div class="input-with-toggle"><span style="font-size:0.9rem; color:#666;">全勤</span><div class="toggle-wrapper"><input class="tgl" id="g_att_full" type="checkbox" onchange="toggleAttendanceInput()"><label class="tgl-btn" for="g_att_full"></label></div></div></div><div class="form-full" id="att_inputs_row"><div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;"><input type="number" id="g_att_go" placeholder="到課次數"><input type="number" id="g_att_all" placeholder="總次數"></div></div></div>
+            <hr style="border:0; border-top:1px solid rgba(0,0,0,0.08); margin:24px 0;">
+            <div class="form-grid"><div><label>期中考佔比 %</label><input type="number" id="g_mid_w" placeholder="30" class="percent-input"></div><div><label>考試次數</label><input type="number" id="g_mid_count" placeholder="0" oninput="renderInputs('mid_list', this.value, 'mid')"></div></div><div id="mid_list" class="dynamic-list"></div>
+            <div class="form-grid"><div><label>小考佔比 %</label><input type="number" id="g_quiz_w" placeholder="30" class="percent-input"></div><div><label>小考次數</label><input type="number" id="g_quiz_count" placeholder="0" oninput="renderInputs('quiz_list', this.value, 'quiz')"></div></div><div id="quiz_list" class="dynamic-list"></div>
+            <hr style="border:0; border-top:1px solid rgba(0,0,0,0.08); margin:24px 0;">
+            <div class="form-grid"><div><label>期末考佔比 %</label><input type="number" id="g_final_w" placeholder="30" class="percent-input"></div><div><label>及格分數</label><input type="number" id="g_pass_line" value="60"></div></div>
+            <label>期末考分數</label><div class="input-with-toggle" style="margin-top:8px;"><input type="number" id="g_final_score" placeholder="尚未考試" disabled><div class="toggle-wrapper"><input class="tgl" id="g_final_toggle" type="checkbox" onchange="toggleSingleInput('g_final_score', this)"><label class="tgl-btn" for="g_final_toggle"></label></div></div>
+            <button class="action-btn btn-blue" onclick="calcGrade()">🎓 戰略分析</button>
+            <div id="grade_result" class="result-box">
+                <div style="font-size:0.9rem; color:#86868b;" id="grade_title">分析結果</div>
+                <div class="big-number" id="grade_val" style="color: #007AFF;">0</div>
+                <div id="grade_scenario_analysis" class="grade-scenario-box" style="display: none;"></div>
+                <div id="grade_comment" class="comment-text toxic-comment"></div>
+                <div class="chart-container" id="chart_wrapper_grade"><canvas id="gradeChart"></canvas></div>
+                <a id="link-grade" href="#" target="_blank" class="promo-banner promo-grade">
+                    <div class="promo-content">
+                        <div class="promo-title">📚 需要救援？</div>
+                        <div class="promo-desc">努力很重要，但努力對方向更重要</div>
+                    </div>
+                    <div class="promo-icon">✏️</div>
+                </a>
+            </div>
+            <div class="seo-content"><h3>成績戰略分析</h3><p>使用這個計算機，你可以精確算出「期末考最低需要考幾分」才能過關（All Pass）。這能幫助你合理分配讀書時間。</p></div>
+        </div>
+
+        <div id="health" class="content">
+            <h2>健康與體態</h2>
+            <p class="subtitle">Your body is the only place you have to live.</p>
+            <div class="form-grid"><div><label>身高 (cm)</label><input type="number" id="h_height" placeholder="175"></div><div><label>體重 (kg)</label><input type="number" id="h_weight" placeholder="65"></div></div>
+            <div class="form-grid"><div><label>年齡</label><input type="number" id="h_age" placeholder="20"></div><div><label>性別</label><select id="h_gender"><option value="male">男性</option><option value="female">女性</option></select></div></div>
+            <div class="form-grid"><div class="form-full"><label>日常活動量</label><select id="h_activity"><option value="1.2">久坐 (辦公室/沒運動)</option><option value="1.375">輕度 (每週運動1-3天)</option><option value="1.55">中度 (每週運動3-5天)</option><option value="1.725">高度 (每週運動6-7天)</option><option value="1.9">極度 (勞力工作/運動員)</option></select></div></div>
+            <button class="action-btn btn-teal" onclick="calcHealth()">🏥 產生體檢報告</button>
+            <div id="health_result" class="result-box"><div style="font-size:0.9rem; color:#86868b;">BMI 指數：</div><div class="big-number" id="h_bmi_val" style="color: #30B0C7;">0</div><div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:24px;"><div style="background:rgba(48, 176, 199, 0.1); padding:15px; border-radius:14px; text-align:center;"><div style="font-size:0.85rem; color:#006D7D; margin-bottom:5px;">每日喝水目標</div><div style="font-size:1.3rem; font-weight:800; color:#30B0C7;"><span id="h_water">0</span> cc</div></div><div style="background:rgba(255, 45, 85, 0.1); padding:15px; border-radius:14px; text-align:center;"><div style="font-size:0.85rem; color:#D70015; margin-bottom:5px;">每日總消耗 (TDEE)</div><div style="font-size:1.3rem; font-weight:800; color:#FF2D55;"><span id="h_tdee">0</span> cal</div></div></div><div id="h_comment" class="comment-text health-comment"></div>
+            <a id="link-health" href="#" target="_blank" class="promo-banner promo-health">
+                <div class="promo-content">
+                    <div class="promo-title">💪 打造理想身材</div>
+                    <div class="promo-desc">健康也可以很簡單</div>
+                </div>
+                <div class="promo-icon">🔥</div>
+            </a>
+            </div>
+            <div class="seo-content"><h3>BMI 與 TDEE</h3><p>如果您想減肥，每日攝取熱量應低於 TDEE (創造熱量赤字)；如果您想增肌，攝取熱量應略高於 TDEE。</p></div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 Life Dashboard. All Rights Reserved.
+        <br>
+        <span style="font-size: 0.75rem; opacity: 0.7; margin-top: 5px; display: inline-block;">
+            Empowering Your Life Decisions.
+        </span>
+        <br>
+        <div class="footer-links">
+            <a href="privacy.html" style="font-size: 0.7rem;">Privacy Policy</a>
+        </div>
+    </div>
+
+    <script>
+        // ===========================================
+        // 🔧 【中央控制室】
+        // ===========================================
+        const CONFIG = {
+            links: {
+                life: "https://s.shopee.tw/2VknRvupVE",
+                invest: "https://s.shopee.tw/7pmJr1Suqx",
+                loan: "https://s.shopee.tw/Vzj7R285x",
+                grade: "https://s.shopee.tw/20oWr0wjWB",
+                health: "https://s.shopee.tw/BMsih2IbY"
+            }
+        };
+        // ===========================================
+
+        document.addEventListener("DOMContentLoaded", function() {
+            setBackground('home');
+            addLoanRow();
+            setupLinks();
+        });
+
+        function setupLinks() {
+            document.getElementById('link-life').href = CONFIG.links.life;
+            document.getElementById('link-invest').href = CONFIG.links.invest;
+            document.getElementById('link-loan').href = CONFIG.links.loan;
+            document.getElementById('link-grade').href = CONFIG.links.grade;
+            document.getElementById('link-health').href = CONFIG.links.health;
+        }
+
+        function setBackground(theme) {
+            const body = document.body;
+            let url = '';
+            
+            document.querySelectorAll('.seo-content').forEach(el => el.classList.remove('active'));
+
+            switch(theme) {
+                case 'home': url = 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80'; break;
+                case 'life': url = 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1920&q=80'; break;
+                case 'invest': url = 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1920&q=80'; break;
+                case 'loan': url = 'https://images.unsplash.com/photo-1607863680198-23d4b2565df0?auto=format&fit=crop&w=1920&q=80'; break;
+                case 'grade': url = 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1920&q=80'; break;
+                case 'health': url = 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1920&q=80'; break;
+            }
+            body.style.backgroundImage = `url('${url}')`;
+            
+            if(theme !== 'home') {
+                const activeContent = document.getElementById(theme);
+                if(activeContent) {
+                    const seo = activeContent.querySelector('.seo-content');
+                    if(seo) seo.classList.add('active');
+                }
+            }
+        }
+
+        let invChart = null; let gradeChart = null;
+
+        function switchTab(target, fromHome = false) {
+            if (fromHome) {
+                document.getElementById('home').classList.remove('active');
+                document.getElementById('main_tabs').classList.add('visible');
+            }
+            document.querySelectorAll('.content').not('#home').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.querySelector(`.tab-btn[data-target="${target}"]`).classList.add('active');
+            document.getElementById(target).classList.add('active');
+            setBackground(target);
+        }
+        NodeList.prototype.not = function(selector) { const nodes = Array.from(this); const excluded = Array.from(document.querySelectorAll(selector)); return nodes.filter(node => !excluded.includes(node)); };
+
+        // 1. Life
+        function toggleLifeInputs() { const mode = document.getElementById('life_mode').value; document.getElementById('monthly_inputs').style.display = (mode === 'monthly') ? 'block' : 'none'; document.getElementById('hourly_inputs').style.display = (mode === 'monthly') ? 'none' : 'block'; }
+        function calcLife() {
+            const price = parseFloat(document.getElementById('life_price').value) || 0; const mode = document.getElementById('life_mode').value; let hourlyWage = 0; let monthlySalary = 0;
+            if (mode === 'monthly') { monthlySalary = parseFloat(document.getElementById('life_salary').value) || 0; const dailyHours = parseFloat(document.getElementById('life_daily_hours').value) || 8; if(monthlySalary > 0) hourlyWage = monthlySalary / (22 * dailyHours); } 
+            else { hourlyWage = parseFloat(document.getElementById('life_hourly_wage').value) || 0; monthlySalary = hourlyWage * 8 * 22; }
+            const resBox = document.getElementById('life_result'); const numEl = document.getElementById('life_hours_res'); const commEl = document.getElementById('life_comment');
+            if(price <= 0 || hourlyWage <= 0) { numEl.innerText = "0"; commEl.innerText = "請輸入有效數據。"; resBox.style.display = 'block'; return; }
+            const hours = (price / hourlyWage).toFixed(1); numEl.innerHTML = `${hours} <span style="font-size:1.5rem">小時</span>`;
+            let comment = ""; commEl.className = "comment-text";
+            if (monthlySalary >= 100000) { commEl.classList.add('rich-comment'); if(hours < 10) comment = "這點錢對您來說只是零錢。"; else if(hours < 50) comment = "優質的商品配得上您的身價。"; else comment = "為了生活品質，值得！"; } 
+            else { commEl.classList.add('toxic-comment'); if (monthlySalary < 40000 && price >= 40000) { comment = "月薪不到四萬還敢看這個？梁靜茹給你的勇氣嗎？"; } else { if(hours < 50) comment = "你的時間不值錢，這點代價剛好。"; else if(hours < 200) comment = "需要燃燒半個月生命？醒醒吧社畜。"; else comment = "💀 瘋了嗎？這相當於賣身好幾個月。"; } }
+            commEl.innerText = comment; resBox.style.display = 'block';
+        }
+
+        // 2. Invest
+        function toggleCustomRate() { const val = document.getElementById('inv_rate_select').value; document.getElementById('inv_custom_div').style.display = (val === 'custom') ? 'block' : 'none'; }
+        function toggleInflationInputs() { const isOn = document.getElementById('inv_inflation_toggle').checked; document.getElementById('inflation_options').style.display = isOn ? 'block' : 'none'; }
+        function toggleCustomInflation() { const val = document.getElementById('inv_inflation_rate_select').value; document.getElementById('inv_custom_inflation_div').style.display = (val === 'custom') ? 'block' : 'none'; }
+        function calcInvest() {
+            const amount = parseFloat(document.getElementById('inv_amount').value) || 0; const years = parseInt(document.getElementById('inv_years').value) || 10;
+            let rate = document.getElementById('inv_rate_select').value; if(rate === 'custom') rate = parseFloat(document.getElementById('inv_custom_rate').value) || 0; else rate = parseFloat(rate);
+            let inflationRate = 0; const useInflation = document.getElementById('inv_inflation_toggle').checked;
+            if (useInflation) { let iVal = document.getElementById('inv_inflation_rate_select').value; if(iVal === 'custom') inflationRate = parseFloat(document.getElementById('inv_custom_inflation').value) || 0; else inflationRate = parseFloat(iVal); }
+            const realRate = rate - inflationRate; const monthlyRate = realRate / 100 / 12;
+            if(amount <= 0) return alert("請輸入金額");
+            let labels = [], dataPoints = [], current = 0; for(let y=0; y<=years; y++) { labels.push(`第${y}年`); dataPoints.push(Math.round(current)); if(y < years) { for(let m=0; m<12; m++) current = (current + amount) * (1 + monthlyRate); } }
+            const total = Math.round(current); document.getElementById('inv_total').innerText = "$" + total.toLocaleString();
+            const titleEl = document.getElementById('inv_result_title'); if(useInflation) titleEl.innerText = `扣除通膨 (${inflationRate}%) 後的真實購買力：`; else titleEl.innerText = "未來帳面價值 (未計通膨)：";
+            let comm = ""; if (useInflation && realRate <= 0) comm = "慘！扣掉通膨後你的錢在變薄。"; else if(total < 500000) comm = "起步維艱，連機車都買不起。"; else if(total < 3000000) comm = "穩健成長，足以應付不時之需。"; else comm = "尊爵不凡！強大的購買力。";
+            document.getElementById('inv_comment').innerText = comm; document.getElementById('inv_result').style.display = 'block'; document.getElementById('chart_wrapper_inv').style.display = 'block';
+            if(invChart) invChart.destroy(); const ctx = document.getElementById('investChart').getContext('2d'); invChart = new Chart(ctx, { type: 'line', data: { labels: labels, datasets: [{ label: useInflation ? '實質購買力' : '帳面資產', data: dataPoints, borderColor: '#34C759', backgroundColor: 'rgba(52, 199, 89, 0.2)', fill: true, tension: 0.4 }] }, options: { responsive: true, maintainAspectRatio: false } });
+        }
+
+        // 3. Loan
+        function addLoanRow() { const div = document.createElement('div'); div.className = 'list-item'; div.style.gridTemplateColumns = "1fr 1fr 1fr auto"; div.innerHTML = `<input type="text" class="l-name" placeholder="項目"><input type="number" class="l-amount" placeholder="金額(萬)"><input type="number" class="l-rate" placeholder="利率%"><button onclick="this.parentElement.remove()" style="color:#FF3B30; background:none; border:none; font-weight:bold; font-size:1.2rem;">&times;</button><input type="number" class="l-years" placeholder="年限" style="grid-column:span 4; margin-top:5px;">`; document.getElementById('loan_list').appendChild(div); }
+        function calcLoan() {
+            const salary = parseFloat(document.getElementById('loan_salary').value) || 0; let monthlyPay = 0;
+            document.querySelectorAll('#loan_list .list-item').forEach(row => { let amt = parseFloat(row.querySelector('.l-amount').value) * 10000 || 0; let rate = parseFloat(row.querySelector('.l-rate').value) || 0; let yrs = parseFloat(row.querySelector('.l-years').value) || 0; if(amt > 0 && yrs > 0) { let mr = rate / 100 / 12; let mc = yrs * 12; if(rate === 0) monthlyPay += amt / mc; else { let pmt = amt * (mr * Math.pow(1+mr, mc)) / (Math.pow(1+mr, mc) - 1); if(!isNaN(pmt)) monthlyPay += pmt; } } });
+            const payEl = document.getElementById('loan_total_payment'); const ratioTxt = document.getElementById('loan_ratio_text'); const commEl = document.getElementById('loan_comment'); payEl.innerText = "$" + Math.round(monthlyPay).toLocaleString();
+            if(salary <= 0) { ratioTxt.innerText = "沒薪水？"; commEl.innerText = "準備跑路了吧？"; } else { const ratio = (monthlyPay / salary) * 100; if(ratio > 60) { payEl.style.color = "#FF3B30"; ratioTxt.innerText = `負債比 ${ratio.toFixed(1)}% - 毀滅級`; commEl.innerText = "恭喜成為銀行奴隸！吃土吧。"; } else if (ratio > 30) { payEl.style.color = "#FF9500"; ratioTxt.innerText = `負債比 ${ratio.toFixed(1)}% - 警戒`; commEl.innerText = "有點危險，一失業你就完了。"; } else { payEl.style.color = "#34C759"; ratioTxt.innerText = `負債比 ${ratio.toFixed(1)}% - 安全`; commEl.innerText = "負債控制得不錯。"; } } document.getElementById('loan_result').style.display = 'block';
+        }
+
+        // 4. Grade
+        function toggleAttendanceInput() { const isFull = document.getElementById('g_att_full').checked; document.getElementById('att_inputs_row').style.display = isFull ? 'none' : 'block'; }
+        function toggleSingleInput(inputId, toggle) { const input = document.getElementById(inputId); input.disabled = !toggle.checked; input.placeholder = toggle.checked ? "分數" : "尚未考試"; if(toggle.checked) input.focus(); else input.value = ""; }
+        function renderInputs(containerId, countStr, prefix) { const count = parseInt(countStr) || 0; const container = document.getElementById(containerId); container.innerHTML = ""; if(count > 0) { for(let i=1; i<=count; i++) { const div = document.createElement('div'); div.className = 'list-item'; div.innerHTML = `<div style="font-size:0.8rem; color:#86868b;">#${i}</div><div class="input-with-toggle"><input type="number" id="${prefix}_score_${i}" placeholder="尚未考試" disabled><div class="toggle-wrapper"><input class="tgl" id="${prefix}_toggle_${i}" type="checkbox" onchange="toggleSingleInput('${prefix}_score_${i}', this)"><label class="tgl-btn" for="${prefix}_toggle_${i}"></label></div></div>`; container.appendChild(div); } } }
+        function getSectionData(prefix, weightId, countId) { const weight = parseFloat(document.getElementById(weightId).value); if (isNaN(weight)) return { error: true }; if(!countId) { const toggle = document.getElementById('g_final_toggle'); const inp = document.getElementById('g_final_score'); if(!toggle.checked) return { weight: weight, taken: false, score: 0 }; return { weight: weight, taken: true, score: parseFloat(inp.value) || 0 }; } const count = parseInt(document.getElementById(countId).value) || 0; if(count === 0) return { weight: weight, takenCount: 0, totalScore: 0, remainingCount: 0, totalItems: 0 }; let totalScore = 0, takenCount = 0, remainingCount = 0; for(let i=1; i<=count; i++) { const toggle = document.getElementById(`${prefix}_toggle_${i}`); const inp = document.getElementById(`${prefix}_score_${i}`); if(toggle && toggle.checked && inp.value !== "") { totalScore += parseFloat(inp.value); takenCount++; } else remainingCount++; } return { weight: weight, takenCount, totalScore, remainingCount, totalItems: count }; }
+        function calculateCurrentPoints(attScore, wAtt, midData, quizData, finalData) { let currentPoints = attScore * (wAtt / 100); if(midData.takenCount > 0) { const avgScore = midData.totalScore / midData.takenCount; const weightPerItem = midData.weight / midData.totalItems; currentPoints += avgScore * (midData.takenCount * weightPerItem / 100); } if(quizData.takenCount > 0) { const avgScore = quizData.totalScore / quizData.takenCount; const weightPerItem = quizData.weight / quizData.totalItems; currentPoints += avgScore * (quizData.takenCount * weightPerItem / 100); } if(finalData.taken) { currentPoints += finalData.score * (finalData.weight / 100); } return currentPoints; }
+        function calculateRemainingWeight(midData, quizData, finalData) { let remW = 0; if (midData.remainingCount > 0) remW += (midData.weight / midData.totalItems) * midData.remainingCount; if (quizData.remainingCount > 0) remW += (quizData.weight / quizData.totalItems) * quizData.remainingCount; if (!finalData.taken) remW += finalData.weight; return remW; }
+        function calculateScenarioTotal(currentPoints, finalScore, otherRemW, finalW) { const otherScore = 60; let total = currentPoints; if (finalW > 0) total += finalScore * (finalW / 100); if (otherRemW > 0) total += otherScore * (otherRemW / 100); return total; }
+        function calcGrade() {
+            const inputs = document.querySelectorAll('.percent-input'); let hasEmpty = false; 
+            inputs.forEach(i => { if(i.value === "") { i.classList.add('warn-border'); hasEmpty = true; } else i.classList.remove('warn-border'); }); 
+            if(hasEmpty) { document.getElementById('grade_warn').style.display = 'block'; return; } else { document.getElementById('grade_warn').style.display = 'none'; }
+
+            let attScore = 0; const wAtt = parseFloat(document.getElementById('g_att_w').value) || 0; 
+            if(document.getElementById('g_att_full').checked) { attScore = 100; } else { const go = parseFloat(document.getElementById('g_att_go').value) || 0; const all = parseFloat(document.getElementById('g_att_all').value) || 0; if(all > 0) attScore = (go/all)*100;}
+
+            const midData = getSectionData('mid', 'g_mid_w', 'g_mid_count'); const quizData = getSectionData('quiz', 'g_quiz_w', 'g_quiz_count'); const finalData = getSectionData(null, 'g_final_w', null); const passLine = parseFloat(document.getElementById('g_pass_line').value) || 60;
+            const currentPoints = calculateCurrentPoints(attScore, wAtt, midData, quizData, finalData); const remW = calculateRemainingWeight(midData, quizData, finalData);
+            
+            const resBox = document.getElementById('grade_result'); const valEl = document.getElementById('grade_val'); const commEl = document.getElementById('grade_comment'); const chartWrap = document.getElementById('chart_wrapper_grade'); const scenarioBox = document.getElementById('grade_scenario_analysis');
+            resBox.style.display = 'block'; scenarioBox.style.display = 'none'; chartWrap.style.display = 'none'; 
+
+            if(remW <= 0) { 
+                document.getElementById('grade_title').innerText = "最終成績"; valEl.innerText = currentPoints.toFixed(1); 
+                if(currentPoints >= passLine) { valEl.style.color = "#34C759"; commEl.innerText = "哎唷，居然過了？看來這學期沒白混，快去燒香拜拜吧。"; commEl.className = "comment-text wealth-comment"; } 
+                else { valEl.style.color = "#FF3B30"; commEl.innerText = "死當！沒救了，直接填退學單比較快。"; commEl.className = "comment-text toxic-comment"; } 
+            } else { 
+                document.getElementById('grade_title').innerText = "平均需考分數"; 
+                const gap = passLine - currentPoints; 
+                
+                if(gap <= 0) { 
+                    valEl.innerText = "0"; valEl.style.color = "#34C759"; commEl.innerText = "躺著都會過。你這學期已經財富自由了，滾去玩吧。"; chartWrap.style.display = 'none'; commEl.className = "comment-text wealth-comment";
+                } else { 
+                    const needed = gap / (remW / 100); valEl.innerText = needed.toFixed(1); 
+                    
+                    if(needed <= 40) {
+                        valEl.style.color = "#34C759"; commEl.innerText = "太強了！這學期根本是去郊遊的吧？期末考閉著眼睛寫都會過。"; commEl.className = "comment-text wealth-comment";
+                    } else if(needed <= 60) {
+                        valEl.style.color = "#007AFF"; commEl.innerText = "中規中矩，只要正常發揮就能過關，保持平常心。"; commEl.className = "comment-text rich-comment";
+                    } else if(needed <= 80) {
+                        valEl.style.color = "#FF9500"; commEl.innerText = "有點危險喔！需要認真準備，不能有任何閃失。"; commEl.className = "comment-text warn-comment";
+                    } else if(needed <= 100) {
+                        valEl.style.color = "#FF3B30"; commEl.innerText = "紅色警戒！你需要開啟超人模式，每天讀書 25 小時才有可能過。"; commEl.className = "comment-text toxic-comment";
+                    } else {
+                        valEl.style.color = "#FF3B30"; commEl.innerText = `需要考 ${needed.toFixed(1)} 分？哈哈哈哈，神仙也救不了你。準備重修吧。`; chartWrap.style.display = 'none'; commEl.className = "comment-text toxic-comment";
+                    }
+
+                    if (needed <= 100) {
+                        if(!finalData.taken) { 
+                            chartWrap.style.display = 'block'; const finalW = finalData.weight; let otherRemW = remW - finalW;
+                            if (otherRemW > 0) {
+                                let scenarioTotal = calculateScenarioTotal(currentPoints, 60, otherRemW, finalW);
+                                scenarioBox.style.display = 'block'; scenarioBox.innerHTML = `<div class="scenario-item"><span class="scenario-label">若其他剩餘項目平均分：</span><span class="scenario-value">60 分</span></div><div class="scenario-item"><span class="scenario-label">若期末考分數：</span><span class="scenario-value">60 分</span></div><div class="scenario-item scenario-value-total"><span class="scenario-label">預期總成績：</span><span style="color:#5856D6;">${scenarioTotal.toFixed(1)} 分</span></div>`;
+                            } else {
+                                let scenarioTotal = currentPoints + (60 * (finalW / 100));
+                                scenarioBox.style.display = 'block'; scenarioBox.innerHTML = `<div class="scenario-item"><span class="scenario-label">期末考分數：</span><span class="scenario-value">60 分</span></div><div class="scenario-item scenario-value-total"><span class="scenario-label">預期總成績：</span><span style="color:#5856D6;">${scenarioTotal.toFixed(1)} 分</span></div>`;
+                            }
+                            let labels = [0, 20, 40, 60, 80, 100]; let dataPoints = labels.map(s => { let points = currentPoints; if (otherRemW > 0) points += 60 * (otherRemW / 100); points += s * (finalW / 100); return points; });
+                            if(gradeChart) gradeChart.destroy(); const ctx = document.getElementById('gradeChart').getContext('2d'); 
+                            gradeChart = new Chart(ctx, { type: 'line', data: { labels: labels, datasets: [ { label: '期末考 vs 總成績', data: dataPoints, borderColor: '#007AFF', backgroundColor: 'rgba(0, 122, 255, 0.2)', fill: true }, { label: '及格線', data: Array(6).fill(passLine), borderColor: '#FF3B30', borderWidth: 2, borderDash: [5,5], pointRadius: 0 } ] }, options: { responsive: true, maintainAspectRatio: false, scales: { x: { title: { display: true, text: '期末考分數' } }, y: { title: { display: true, text: '總成績' } } } } }); 
+                        } 
+                    }
+                }
+            }
+        }
+
+        // 5. Health
+        function calcHealth() {
+            const h = parseFloat(document.getElementById('h_height').value); const w = parseFloat(document.getElementById('h_weight').value); const age = parseFloat(document.getElementById('h_age').value); const gender = document.getElementById('h_gender').value; const activity = parseFloat(document.getElementById('h_activity').value);
+            if(!h || !w || !age) return alert("請輸入完整身高、體重與年齡。");
+            const bmi = (w / ((h/100) ** 2)).toFixed(1); let bmr = 0; if (gender === 'male') bmr = (10 * w) + (6.25 * h) - (5 * age) + 5; else bmr = (10 * w) + (6.25 * h) - (5 * age) - 161; const tdee = Math.round(bmr * activity); const water = Math.round(w * 35);
+            document.getElementById('h_bmi_val').innerText = bmi; document.getElementById('h_water').innerText = water; document.getElementById('h_tdee').innerText = tdee;
+            const commEl = document.getElementById('h_comment'); commEl.className = "comment-text health-comment"; 
+            let comment = ""; if (bmi < 18.5) { commEl.classList.add('toxic-comment'); comment = "💀 你這是在修仙嗎？風大一點就不敢出門了吧？多吃點肉，骷髏兵是打不過魔王的。"; } else if (bmi >= 18.5 && bmi < 24) { commEl.classList.add('rich-comment'); comment = "💎 完美。這具肉體是您靈魂的聖殿，保養得宜，請繼續保持這種自律。"; } else if (bmi >= 24 && bmi < 27) { commEl.classList.add('toxic-comment'); comment = "⚠️ 警戒區。您的腰圍正在挑戰地心引力，少喝一杯珍奶，世界會更美好。"; } else { commEl.classList.add('toxic-comment'); comment = "☢️ 毀滅級。看來您的資產都存在肚子上了。建議立刻開始運動，否則醫療費會比您的房貸還高。"; }
+            commEl.innerText = comment; document.getElementById('health_result').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
